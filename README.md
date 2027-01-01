@@ -4,6 +4,8 @@
 
 一个可直接运行的离线古兰经研读工具：双击 exe 弹出原生「服务控制台」，自动用系统浏览器打开研读界面；整个程序运行时只有 **一个 exe + 一个数据库文件**，零外部依赖、零网络请求。
 
+<img width="1914" height="932" alt="image" src="https://github.com/user-attachments/assets/2eb5b8cf-8a3a-42df-927b-ec11df6f954c" />
+
 ![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-FTS5%20trigram-003B57?logo=sqlite&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)
