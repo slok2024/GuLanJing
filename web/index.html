@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe4">
+  <meta name="description" content="明灯 · 中文古兰经研读：阿拉伯原文、五个中文译本平行对照、主题经文、术语百科与诵读计划。">
+  <title>明灯 · 中文古兰经研读</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/amiri-quran-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside id="sidebar" class="sidebar" aria-label="侧边导航"></aside>
+    <div class="app-main" id="main">
+      <header id="topbar" class="topbar"></header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+    <nav id="mobileNav" class="mobile-nav" aria-label="底部导航"></nav>
+  </div>
+
+  <div id="appBoot" class="app-boot" role="status" aria-live="polite">
+    <div class="boot-inner">
+      <div class="boot-seal" aria-hidden="true">نور</div>
+      <div class="boot-name">明灯</div>
+      <div class="boot-sub">QURAN STUDIO</div>
+      <div class="boot-line"><i></i></div>
+      <p>我降示这部经典，以便你把众人从黑暗中引入光明。</p>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">明灯需要启用 JavaScript 才能显示经文与研读工具，请在浏览器设置中允许后重新打开。</div>
+  </noscript>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

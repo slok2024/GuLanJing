@@ -1,0 +1,408 @@
+/* ============================================================
+   islamic.css — 伊斯兰视觉层：几何暗纹 / 米哈拉布拱门 / 经节花章
+   依赖 base.css 的主题变量（--gold-* / --ink / --surface 等）
+   ============================================================ */
+
+/* ---------- 阿拉伯字体 ---------- */
+@font-face {
+  font-family: "Amiri";
+  src: url("../assets/fonts/amiri-arabic-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Amiri";
+  src: url("../assets/fonts/amiri-arabic-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Amiri Quran";
+  src: url("../assets/fonts/amiri-quran-arabic-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  --font-arabic: "Amiri Quran", "Amiri", "Traditional Arabic", "Arabic Typesetting", "Sakkal Majalla", serif;
+  --pattern-ink: rgba(176, 134, 63, .10);
+  --pattern-glow: rgba(216, 179, 106, .16);
+}
+[data-theme="dark"] {
+  --pattern-ink: rgba(216, 179, 106, .085);
+  --pattern-glow: rgba(216, 179, 106, .12);
+}
+
+/* 八角星暗纹瓦片 */
+.star-tile {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23B0863F' stroke-width='1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='3.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- 全页几何暗纹 ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23B0863F' stroke-opacity='.28' stroke-width='1'%3E%3Crect x='30' y='30' width='36' height='36'/%3E%3Crect x='30' y='30' width='36' height='36' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='4.2'/%3E%3Cpath d='M0 48h18M78 48h18M48 0v18M48 78v18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.35) 40%, rgba(0,0,0,.12));
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.35) 40%, rgba(0,0,0,.12));
+}
+[data-theme="dark"] body::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23D8B36A' stroke-opacity='.2' stroke-width='1'%3E%3Crect x='30' y='30' width='36' height='36'/%3E%3Crect x='30' y='30' width='36' height='36' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='4.2'/%3E%3Cpath d='M0 48h18M78 48h18M48 0v18M48 78v18'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,.28) 45%, rgba(0,0,0,.1));
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,.28) 45%, rgba(0,0,0,.1));
+}
+.app-shell, #view, .view, .page { position: relative; z-index: 1; }
+
+/* ---------- 侧栏 ---------- */
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg,
+    var(--gold) 0 14px, transparent 14px 20px,
+    var(--gold-bright) 20px 26px, transparent 26px 36px);
+  opacity: .55;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line) 18%, var(--gold-line) 82%, transparent);
+}
+
+/* ---------- 眉题加星 ---------- */
+.eyebrow::before, .eyebrow::after {
+  content: "✦";
+  font-size: .82em;
+  opacity: .75;
+  margin: 0 .45em;
+  transform: translateY(-1px);
+  display: inline-block;
+}
+.hero-eyebrow::before, .hero-eyebrow::after { display: none; }
+
+/* ---------- 卡片角饰（八角星） ---------- */
+.card, .wiki-card, .topic-card, .plan-card, .feature-card, .lib-card, .today-card, .active-card {
+  position: relative;
+}
+.card::before, .wiki-card::before, .topic-card::before, .plan-card::before,
+.feature-card::before, .today-card::before, .active-card::before {
+  content: "✦";
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  font-size: 11px;
+  color: var(--gold);
+  opacity: .5;
+  pointer-events: none;
+}
+.card::after, .wiki-card::after, .topic-card::after, .plan-card::after,
+.feature-card::after, .today-card::after, .active-card::after {
+  content: "✦";
+  position: absolute;
+  bottom: 9px;
+  left: 12px;
+  font-size: 11px;
+  color: var(--gold);
+  opacity: .38;
+  pointer-events: none;
+}
+.feature-card::before, .feature-card::after, .topic-card::before, .topic-card::after,
+.today-card::before, .active-card::before { color: var(--gold-bright); opacity: .55; }
+
+/* ---------- Hero ---------- */
+.hero {
+  overflow: hidden;
+}
+.hero::before {
+  /* 顶部菱形饰带 */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background:
+    repeating-linear-gradient(90deg, var(--gold) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, transparent 0 12px, var(--gold-bright) 12px 13px, transparent 13px 26px);
+  opacity: .5;
+  pointer-events: none;
+}
+.hero::after {
+  /* 阿拉伯书法水印：نور（光） */
+  content: "نور";
+  position: absolute;
+  right: -12px;
+  bottom: -34px;
+  font-family: var(--font-arabic);
+  font-size: clamp(180px, 24vw, 320px);
+  line-height: 1;
+  color: var(--pattern-glow);
+  pointer-events: none;
+  z-index: 0;
+  text-shadow: 0 0 60px var(--pattern-glow);
+}
+.hero-copy, .hero-art, .hero-stats { z-index: 2; }
+.hero-basmala {
+  font-family: var(--font-arabic);
+  font-size: 21px;
+  color: var(--gold-bright);
+  letter-spacing: .5px;
+  margin: 0 0 6px;
+  opacity: .92;
+  text-shadow: 0 2px 18px rgba(216, 179, 106, .35);
+}
+
+/* 首页横幅：连拱饰带 */
+.home-banner {
+  position: relative;
+  overflow: hidden;
+}
+.home-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='100' viewBox='0 0 140 100'%3E%3Cg fill='none' stroke='%23D8B36A' stroke-opacity='.22'%3E%3Cpath d='M-10 100V40Q30 -8 70 40Q110 -8 150 40V100'/%3E%3Cpath d='M35 100V56Q52 34 70 56Q88 34 105 56V100'/%3E%3Ccircle cx='70' cy='26' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 100px;
+  opacity: .5;
+  pointer-events: none;
+}
+.home-banner > * { position: relative; }
+
+/* ---------- 页脚 ---------- */
+.app-footer::before {
+  content: "✦ ✦ ✦";
+  display: block;
+  text-align: center;
+  color: var(--gold);
+  opacity: .5;
+  letter-spacing: 1.4em;
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+
+/* ---------- 诵读页 ---------- */
+.chapter-head { position: relative; }
+.chapter-head::before {
+  /* 章首古兰水印 */
+  content: "ٱلْقُرْآن";
+  position: absolute;
+  top: -8px;
+  right: 0;
+  font-family: var(--font-arabic);
+  font-size: clamp(64px, 9vw, 120px);
+  line-height: 1;
+  color: var(--pattern-ink);
+  pointer-events: none;
+  z-index: 0;
+}
+.chapter-head > * { position: relative; z-index: 1; }
+
+/* 米哈拉布拱门包住太斯米 */
+.basmala {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  background: none;
+  padding: 26px 16px 20px;
+  margin: 26px 0 26px;
+  border-radius: 14px;
+}
+.basmala::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--gold-soft), transparent 78%);
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.basmala::after {
+  /* 尖拱轮廓 */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  width: min(420px, 86%);
+  height: calc(100% - 16px);
+  border: 1px solid var(--gold-line);
+  border-bottom: none;
+  border-radius: 50% 50% 0 0 / 68% 68% 0 0;
+  opacity: .8;
+  pointer-events: none;
+}
+.basmala-ar {
+  font-family: var(--font-arabic);
+  font-size: calc(var(--reader-font-size, 19px) * 2);
+  line-height: 1.75;
+  color: var(--gold-deep);
+  margin: 0 0 8px;
+  text-shadow: 0 1px 0 rgba(255, 244, 214, .6);
+}
+[data-theme="dark"] .basmala-ar { color: var(--gold-bright); text-shadow: 0 0 26px rgba(216, 179, 106, .3); }
+.basmala-zh { letter-spacing: .5em; text-indent: .5em; }
+
+/* 经节花章（۩ 风格圆形徽记） */
+.verse-num {
+  width: 34px !important;
+  height: 34px;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--gold-line);
+  background:
+    radial-gradient(circle at 50% 38%, var(--mark-bg), transparent 78%),
+    var(--surface);
+  box-shadow: inset 0 0 0 3px transparent, 0 1px 3px rgba(28, 24, 16, .08);
+  position: relative;
+  color: var(--gold-deep);
+  font-family: var(--font-latin);
+  font-weight: 600;
+  flex: none;
+}
+.verse-num::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px dashed var(--gold-line);
+  opacity: .8;
+}
+[data-theme="dark"] .verse-num { background: rgba(216, 179, 106, .08); color: var(--gold-bright); }
+.no-verse-nums .verse-num { opacity: 0; pointer-events: none; }
+
+/* 对照模式行号徽记 */
+.pv-num .pv-n {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--gold-line);
+  background: var(--surface);
+  color: var(--gold-deep);
+  font-family: var(--font-latin);
+  font-weight: 600;
+  position: relative;
+}
+.pv-num .pv-n::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px dashed var(--gold-line);
+  opacity: .8;
+}
+[data-theme="dark"] .pv-num .pv-n { background: rgba(216, 179, 106, .08); color: var(--gold-bright); }
+
+/* 旁注阿文与原文卡片升级 */
+.ra-section .ar-verse {
+  font-size: 1.6em;
+  background:
+    linear-gradient(180deg, var(--gold-soft), transparent),
+    var(--surface-2);
+}
+[data-theme="dark"] .ra-section .ar-verse {
+  background: linear-gradient(180deg, rgba(216, 179, 106, .07), transparent), rgba(216, 179, 106, .05);
+}
+
+/* 章目录：序号八边形徽记 */
+.reader-nav .rn-book-num {
+  border-radius: 8px;
+  position: relative;
+}
+.reader-nav .rn-book-head.is-current .rn-book-num { box-shadow: 0 0 0 2px var(--gold-soft); }
+
+/* ---------- 命令面板与弹窗 ---------- */
+.palette-brand { letter-spacing: .12em; }
+.random-art svg, .boot-inner .ornament { color: var(--gold); }
+
+/* ---------- 启动屏 ---------- */
+.app-boot {
+  background:
+    radial-gradient(1200px 600px at 50% 36%, rgba(216, 179, 106, .12), transparent 60%),
+    var(--bg, #f4efe4);
+}
+[data-theme="dark"] .app-boot { background: radial-gradient(1200px 600px at 50% 36%, rgba(216, 179, 106, .1), transparent 60%), #0e131f; }
+.boot-seal {
+  font-family: var(--font-arabic);
+  width: auto;
+  min-width: 96px;
+  height: 96px;
+  padding: 0 20px;
+  border-radius: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  color: #f1d69c;
+  background: #13203a;
+  border: 1.6px solid #d8b36a;
+  box-shadow: 0 0 0 6px rgba(216, 179, 106, .1), 0 18px 50px -18px rgba(216, 179, 106, .45);
+  position: relative;
+}
+.boot-seal::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 30px;
+  border: 1px dashed rgba(216, 179, 106, .5);
+  animation: sealSpin 26s linear infinite;
+}
+@keyframes sealSpin { to { transform: rotate(360deg); } }
+
+/* ---------- 主题经文/百科 hero 强化 ---------- */
+.section-hero::after, .plan-hero::after, .topic-hero::after {
+  content: "✦";
+  position: absolute;
+  bottom: 14px;
+  right: 18px;
+  color: var(--gold-bright);
+  opacity: .4;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* ---------- 搜索结果书名徽记 ---------- */
+.rc-book {
+  font-family: var(--font-latin);
+}
+
+/* ---------- 小屏收敛 ---------- */
+@media (max-width: 720px) {
+  body::before { opacity: .35; }
+  .hero::after { font-size: 150px; bottom: -20px; }
+  .chapter-head::before { font-size: 58px; top: -4px; }
+  .card::before, .card::after, .wiki-card::before, .wiki-card::after,
+  .topic-card::before, .topic-card::after, .plan-card::before, .plan-card::after { display: none; }
+}
+
+/* ---------- 保险：任何未定义的 tone 都回退到金色系 ---------- */
+:root {
+  --tone: #c19a54;
+  --tone-deep: #8a6426;
+  --tone-glow: rgba(193, 154, 84, .3);
+}
